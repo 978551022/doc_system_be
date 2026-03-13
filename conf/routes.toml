@@ -1,0 +1,35 @@
+[http]
+  [http.routers]
+
+    [http.routers.dashboard]
+    entryPoints = ["http"]
+    rule = "Host(`traefik.localhost`)"
+    service = "api@internal"
+
+    [http.routers.dashboard.middlewares]
+
+
+    [http.routers.app-http]
+      entryPoints = ["http"]
+      service = "app"
+      rule = "PathPrefix(`/api/v1`)"
+    
+    [http.routers.app-https]
+      entryPoints = ["https"]
+      service = "app"
+      rule = "PathPrefix(`/api/v1`)"
+      tls = true
+
+  [http.services]
+
+    [http.services.app]
+      [http.services.app.loadBalancer]
+        serversTransport = "apptransport"
+        [[http.services.app.loadBalancer.servers]]
+          # 使用容器名称访问FastAPI服务，端口为应用实际监听的端口
+          url = "https://fastapi_env-app:8443"
+          # url = "https://host.docker.internal:8443"
+
+[http.serversTransports]
+  [http.serversTransports.apptransport]
+    insecureSkipVerify = true

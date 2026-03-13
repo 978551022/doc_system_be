@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fastapi-config
+  namespace: fastapi-namespace
+data:
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  APP_ENV: "production"

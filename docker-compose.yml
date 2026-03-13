@@ -1,0 +1,59 @@
+services:
+  # Traefik反向代理
+  traefik:
+    image: traefik:v3.0
+    container_name: traefik
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "./conf/traefik.toml:/etc/traefik/traefik.toml:ro"
+      - "./conf/routes.toml:/conf/routes.toml:ro"
+    ports:
+      - "8003:8003"
+      - "8002:8002"
+      - "8081:8081"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # FastAPI应用
+  fastapi-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi_env-app
+    depends_on:
+      - redis-db
+    environment:
+      - DB_HOST=host.docker.internal
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=wsb5858.
+      - DB_NAME=l_fastapi
+      - REDIS_HOST=redis-db
+      - REDIS_PORT=6379
+    volumes:
+      - "./logs:/app/logs"
+      - "./uploads:/app/uploads"
+      - "./chroma_docs:/app/chroma_docs"
+    ports:
+      - "8443:8443"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # Redis
+  redis-db:
+    image: redis:7.0
+    container_name: redis-db
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-network
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+
+networks:
+  app-network:
+    external: false

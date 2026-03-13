@@ -1,0 +1,123 @@
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/build/
+*.egg
+
+# 虚拟环境
+fastapi_env/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# 测试和覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# 日志文件
+logs/
+*.log
+*.log.*
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+chroma_db*/
+utils/chroma_db_*/
+
+# SSL 证书和密钥
+*.pem
+*.crt
+*.key
+*.csr
+/etc/ssl/
+
+# 模型文件和数据
+*.bin
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+models/all-MiniLM-L6-v2/
+
+# 环境变量和配置文件
+.env
+.env.local
+.env.*.local
+*.conf
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# 数据文件
+*.csv
+*.json
+*.xlsx
+*.xls
+!package.json
+
+# 缓存目录
+.cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Aerich
+migrations/
+
+# Docker 相关（如果用户不想用 Docker）
+docker-compose.override.yml
+
+# 备份和临时文件
+*.bak
+*.old
+*~
+
+# 测试文件
+test_*.txt
+test_*.sh
+/tmp/
+
+# AI工具目录
+.codebuddy/
+
+# C语言编译产物（如果存在）
+c/*.o
+c/*.out
+c/
+
+# hf模型缓存
+hf_cache/
+
+# 上传目录中的用户文件（保留目录结构）
+uploads/*
+!uploads/.gitkeep

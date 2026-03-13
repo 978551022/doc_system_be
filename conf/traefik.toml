@@ -1,0 +1,18 @@
+[entryPoints]
+  [entryPoints.http]
+    address = ":8003"
+  [entryPoints.https]
+    address = ":8002"
+  [entryPoints.traefik]
+    address = ":8081"
+
+[api]
+  dashboard = true
+  insecure = true
+
+[providers]
+  [providers.file]
+    filename = "conf/routes.toml"
+
+[log]
+  level = "DEBUG"
